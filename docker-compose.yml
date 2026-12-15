@@ -55,6 +55,13 @@ services:
       - GOOGLE_CSE_ID=${GOOGLE_CSE_ID:-}
       - GOOGLE_CSE_ENDPOINT=${GOOGLE_CSE_ENDPOINT:-}
 
+      # Optional: PDF export (Gotenberg-compatible render API)
+      - PDF_RENDER_URL=${PDF_RENDER_URL:-}
+      - PDF_RENDER_USERNAME=${PDF_RENDER_USERNAME:-}
+      - PDF_RENDER_PASSWORD=${PDF_RENDER_PASSWORD:-}
+      - PDF_RENDER_TIMEOUT=${PDF_RENDER_TIMEOUT:-}
+      - PDF_PAPER_SIZE=${PDF_PAPER_SIZE:-}
+
       # Optional: AI/LLM grammar checking
       - AI_PROVIDER=${AI_PROVIDER:-}
       - AI_MODEL=${AI_MODEL:-}

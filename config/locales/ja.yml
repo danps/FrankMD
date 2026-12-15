@@ -60,6 +60,7 @@ ja:
   # Header section
   header:
     copy_content: "内容をコピー"
+    export_pdf: "PDFをエクスポート"
     pin_action: "%{action} をツールバーに固定"
     unpin_action: "%{action} のツールバー固定を解除"
     rename_document_hint: "Enter または欄外のクリックで名前を変更します。Esc でキャンセルします。"
@@ -301,6 +302,7 @@ ja:
   # Status messages
   status:
     copied_to_clipboard: "クリップボードにコピーしました"
+    generating_pdf: "PDFを生成中…"
     saved: "保存済み"
     unsaved: "未保存の変更"
     error_saving: "保存エラー"
@@ -756,6 +758,9 @@ ja:
   # Error messages
   errors:
     failed_to_copy_content: "ドキュメントの内容をコピーできませんでした。"
+    pdf_export_not_configured: "PDFエクスポートが設定されていません。"
+    pdf_export_invalid: "このノートはPDFにエクスポートできません。"
+    pdf_export_failed: "PDFを生成できませんでした。レンダリングAPIを確認してください。"
     title_required: "タイトルは必須です"
     note_not_found: "ノートが見つかりません"
     note_changed_since_loaded: "このノートは読み込み後に変更されています。削除する前に再読み込みしてください。"

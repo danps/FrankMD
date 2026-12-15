@@ -1,0 +1,65 @@
+/* Print stylesheet for PDF export (PdfExportService). Self-contained: the
+   render API has no access to FrankMD's assets, so colors are fixed here
+   instead of coming from the --theme-* variables of the screen UI. */
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0;
+  color: #1f2328;
+  background: #fff;
+  font: 11pt/1.6 -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+}
+.markdown-body { max-width: 100%; word-wrap: break-word; }
+.markdown-body > :first-child { margin-top: 0; }
+
+h1, h2, h3, h4, h5, h6 { line-height: 1.25; margin: 1.4em 0 0.6em; font-weight: 600; break-after: avoid; }
+h1 { font-size: 1.9em; padding-bottom: 0.25em; border-bottom: 1px solid #d0d7de; }
+h2 { font-size: 1.45em; padding-bottom: 0.2em; border-bottom: 1px solid #d0d7de; }
+h3 { font-size: 1.2em; }
+h4 { font-size: 1em; }
+h5, h6 { font-size: 0.9em; color: #57606a; }
+p, ul, ol, blockquote, pre, table, dl { margin: 0 0 1em; }
+ul, ol { padding-left: 1.8em; }
+li + li { margin-top: 0.2em; }
+a { color: #0969da; text-decoration: none; }
+a.wikilink { color: #0969da; }
+hr { border: 0; border-top: 1px solid #d0d7de; margin: 1.5em 0; }
+
+blockquote { padding: 0 1em; color: #57606a; border-left: 0.25em solid #d0d7de; }
+
+img, svg:not(.frankmd-inline-icon) { max-width: 100%; height: auto; }
+img { break-inside: avoid; }
+.frankmd-inline-icon { vertical-align: -0.125em; }
+
+code, pre, kbd, samp {
+  font-family: "Cascadia Code", "JetBrains Mono", "Fira Code", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+}
+:not(pre) > code { padding: 0.15em 0.35em; background: #eff1f3; border-radius: 4px; }
+pre {
+  padding: 0.9em 1em;
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  break-inside: avoid;
+}
+pre code { padding: 0; background: none; font-size: 1em; }
+
+table { border-collapse: collapse; width: auto; max-width: 100%; break-inside: auto; }
+th, td { padding: 0.35em 0.75em; border: 1px solid #d0d7de; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 600; }
+tr { break-inside: avoid; }
+
+.math-block { margin: 1em 0; text-align: center; overflow: hidden; }
+
+/* Syntax highlighting (light palette) */
+.tok-keyword, .tok-operator { color: #cf222e; }
+.tok-string, .tok-string2 { color: #0a3069; }
+.tok-number, .tok-constant { color: #0550ae; }
+.tok-comment { color: #6e7781; font-style: italic; }
+.tok-function, .tok-definition { color: #8250df; }
+.tok-typeName, .tok-className, .tok-namespace { color: #953800; }
+.tok-propertyName { color: #0550ae; }
+.tok-variableName, .tok-punctuation { color: #1f2328; }
+.tok-invalid { color: #82071e; }

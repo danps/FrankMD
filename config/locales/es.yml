@@ -60,6 +60,7 @@ es:
   # Header section
   header:
     copy_content: "Copiar contenido"
+    export_pdf: "Exportar PDF"
     pin_action: "Fijar %{action} en la barra de herramientas"
     unpin_action: "Desfijar %{action} de la barra de herramientas"
     rename_document_hint: "Pulsa Intro o haz clic fuera para renombrar. Esc cancela."
@@ -301,6 +302,7 @@ es:
   # Status messages
   status:
     copied_to_clipboard: "Contenido copiado al portapapeles"
+    generating_pdf: "Generando PDF…"
     saved: "Guardado"
     unsaved: "Cambios sin guardar"
     error_saving: "Error al guardar"
@@ -756,6 +758,9 @@ es:
   # Error messages
   errors:
     failed_to_copy_content: "No se pudo copiar el contenido del documento."
+    pdf_export_not_configured: "La exportación a PDF no está configurada."
+    pdf_export_invalid: "Esta nota no se puede exportar a PDF."
+    pdf_export_failed: "No se pudo generar el PDF. Verifica la API de renderizado."
     title_required: "El título es obligatorio"
     note_not_found: "Nota no encontrada"
     note_changed_since_loaded: "Esta nota cambió desde que se cargó. Vuelve a cargarla antes de eliminarla."

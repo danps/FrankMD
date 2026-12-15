@@ -60,6 +60,7 @@ en:
   # Header section
   header:
     copy_content: "Copy content"
+    export_pdf: "Export PDF"
     pin_action: "Pin %{action} to toolbar"
     unpin_action: "Unpin %{action} from toolbar"
     rename_document_hint: "Press Enter or click away to rename. Escape cancels."
@@ -302,6 +303,7 @@ en:
   # Status messages
   status:
     copied_to_clipboard: "Content copied to clipboard"
+    generating_pdf: "Generating PDF…"
     saved: "Saved"
     unsaved: "Unsaved changes"
     error_saving: "Error saving"
@@ -758,6 +760,9 @@ en:
   # Error messages
   errors:
     failed_to_copy_content: "Could not copy the document content."
+    pdf_export_not_configured: "PDF export is not configured."
+    pdf_export_invalid: "This note cannot be exported to PDF."
+    pdf_export_failed: "Could not generate the PDF. Check the render API."
     title_required: "Title is required"
     note_not_found: "Note not found"
     note_changed_since_loaded: "This note changed since it was loaded. Reload it before deleting."

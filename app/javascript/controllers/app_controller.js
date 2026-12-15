@@ -25,6 +25,7 @@ import { setSlashCommandsEnabledProvider } from "lib/codemirror_slash_commands"
 import { clampMenuToViewport, toggleMenu } from "lib/menu_bounds"
 import { clearInlineError, showInlineError } from "lib/inline_messages"
 import { installMobileBackdropDismiss } from "lib/dialog_backdrop"
+import { downloadBlob, prepareExportHtml, requestPdf } from "lib/pdf_export"
 
 function pathMatchesScope(candidatePath, path, type) {
   if (typeof candidatePath !== "string") return false
@@ -1781,6 +1782,29 @@ export default class extends Controller {
     } catch (error) {
       console.error("Failed to copy document content:", error)
       this.getPathDisplayController()?.showToast(window.t("errors.failed_to_copy_content"))
+    }
+  }
+
+  async exportPdf() {
+    if (!this.currentFile || !this.isMarkdownFile() || this._pdfExportInProgress) return
+    const editor = this.getCodemirrorController()
+    const content = editor ? editor.getValue() : (this.hasTextareaTarget ? this.textareaTarget.value : null)
+    const preview = this.getPreviewController()
+    if (content === null || !preview) return
+
+    const pathDisplay = this.getPathDisplayController()
+    this._pdfExportInProgress = true
+    pathDisplay?.showToast(window.t("status.generating_pdf"), 60000)
+    try {
+      const html = prepareExportHtml(await preview.renderForExport(content))
+      const { blob, filename } = await requestPdf(this.currentFile, html)
+      downloadBlob(blob, filename)
+      document.getElementById("app-toast")?.remove()
+    } catch (error) {
+      console.error("Failed to export PDF:", error)
+      pathDisplay?.showToast(error.message || window.t("errors.pdf_export_failed"), 4000)
+    } finally {
+      this._pdfExportInProgress = false
     }
   }
 

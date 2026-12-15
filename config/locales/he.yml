@@ -60,6 +60,7 @@ he:
   # אזור הכותרת
   header:
     copy_content: "העתקת תוכן"
+    export_pdf: "ייצוא ל-PDF"
     pin_action: "הצמדת %{action} לסרגל הכלים"
     unpin_action: "ביטול הצמדת %{action} מסרגל הכלים"
     rename_document_hint: "לחצו Enter או לחצו מחוץ לשדה כדי לשנות את השם. Escape מבטל."
@@ -301,6 +302,7 @@ he:
   # הודעות סטטוס
   status:
     copied_to_clipboard: "התוכן הועתק ללוח"
+    generating_pdf: "יוצר PDF…"
     saved: "נשמר"
     unsaved: "שינויים לא שמורים"
     error_saving: "שגיאה בשמירה"
@@ -756,6 +758,9 @@ he:
   # הודעות שגיאה
   errors:
     failed_to_copy_content: "לא ניתן להעתיק את תוכן המסמך."
+    pdf_export_not_configured: "ייצוא ל-PDF אינו מוגדר."
+    pdf_export_invalid: "לא ניתן לייצא פתק זה ל-PDF."
+    pdf_export_failed: "לא ניתן ליצור את קובץ ה-PDF. בדקו את שירות הרינדור."
     title_required: "נדרשת כותרת"
     note_not_found: "ההערה לא נמצאה"
     note_changed_since_loaded: "הפתק השתנה מאז שנטען. יש לטעון אותו מחדש לפני המחיקה."

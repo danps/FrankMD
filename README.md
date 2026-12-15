@@ -175,6 +175,7 @@
 - YouTube API for video search (optional)
 - Google Custom Search for image search (optional)
 - AI/LLM providers for grammar checking (optional)
+- Gotenberg (or a compatible API) for PDF export (optional)
 
 ## Quick Start
 
@@ -423,6 +424,11 @@ contain credentials.
 | `google_api_key` | string | - | Google API key |
 | `google_cse_id` | string | - | Google Custom Search Engine ID |
 | `google_cse_endpoint` | string | - | Custom Search JSON endpoint; leave unset for Google's own (`https://www.googleapis.com/customsearch/v1`) |
+| `pdf_render_url` | string | - | Gotenberg-compatible render API for PDF export |
+| `pdf_render_username` | string | - | Basic auth user for the render API |
+| `pdf_render_password` | string | - | Basic auth password for the render API |
+| `pdf_render_timeout` | integer | 60 | Seconds to wait for the PDF |
+| `pdf_paper_size` | string | A4 | PDF paper size: A4, A5, A3, Letter or Legal |
 | `ai_provider` | string | auto | AI provider: auto, ollama, openrouter, anthropic, gemini, openai, cheaperinference |
 | `ai_model` | string | (per provider) | Override model for any provider |
 | `ollama_api_base` | string | - | Ollama API base URL (e.g., http://localhost:11434/v1) |
@@ -527,6 +533,39 @@ google_cse_id = your-custom-search-engine-id
 When not configured, the Google Images tab shows setup instructions with a link to this documentation.
 
 Note: Google Custom Search has a free tier of 100 queries/day.
+
+### Optional: PDF Export
+
+To add **Export PDF** to the document menu (⋯), point FrankMD at a
+[Gotenberg](https://gotenberg.dev) server (or any API that accepts the same
+`/forms/chromium/convert/html` request). The note is exported as the preview
+renders it, including local images, tables, highlighted code and math.
+
+```yaml
+# docker-compose.yml
+services:
+  gotenberg:
+    image: gotenberg/gotenberg:8
+```
+
+| Variable | Description |
+|----------|-------------|
+| `PDF_RENDER_URL` | Base URL of the render API, e.g. `http://gotenberg:3000`. A URL with a path is used as the full endpoint. Export is hidden when unset |
+| `PDF_RENDER_USERNAME` | Optional. Basic auth user, when the API requires it |
+| `PDF_RENDER_PASSWORD` | Optional. Basic auth password |
+| `PDF_RENDER_TIMEOUT` | Optional. Seconds to wait for the PDF (default `60`) |
+| `PDF_PAPER_SIZE` | Optional. `A4` (default), `A5`, `A3`, `Letter` or `Legal` |
+
+**In-app setup:** You can also configure this directly in the `.fed` file:
+```ini
+pdf_render_url = http://gotenberg:3000
+# pdf_render_username = user
+# pdf_render_password = secret
+```
+
+The render API runs the note's HTML in Chromium, so FrankMD strips scripts and
+embeds (videos become links) before sending it. Local images travel with the
+request; external images are downloaded by the render API itself.
 
 ### Optional: AI Grammar Checking
 

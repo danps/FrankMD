@@ -59,6 +59,10 @@ Rails.application.routes.draw do
   get "ai/image_config", to: "ai#image_config"
   post "ai/generate_image", to: "ai#generate_image"
 
+  # PDF export (Gotenberg-compatible render API)
+  get "pdf/config", to: "pdf_exports#status"
+  post "pdf", to: "pdf_exports#create"
+
   # Config API
   get "config/editor", to: "config#editor"
   get "config/omarchy_theme", to: "config#omarchy_theme"

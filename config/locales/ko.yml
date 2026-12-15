@@ -60,6 +60,7 @@ ko:
   # 헤더 섹션
   header:
     copy_content: "내용 복사"
+    export_pdf: "PDF 내보내기"
     pin_action: "%{action} 도구 모음에 고정"
     unpin_action: "%{action} 도구 모음에서 고정 해제"
     rename_document_hint: "Enter를 누르거나 바깥을 클릭하면 이름이 변경됩니다. Esc를 누르면 취소됩니다."
@@ -301,6 +302,7 @@ ko:
   # 상태 메시지
   status:
     copied_to_clipboard: "클립보드에 복사되었습니다"
+    generating_pdf: "PDF 생성 중…"
     saved: "저장됨"
     unsaved: "저장되지 않은 변경사항"
     error_saving: "저장 오류"
@@ -756,6 +758,9 @@ ko:
   # 오류 메시지
   errors:
     failed_to_copy_content: "문서 내용을 복사할 수 없습니다."
+    pdf_export_not_configured: "PDF 내보내기가 설정되지 않았습니다."
+    pdf_export_invalid: "이 노트는 PDF로 내보낼 수 없습니다."
+    pdf_export_failed: "PDF를 생성할 수 없습니다. 렌더링 API를 확인하세요."
     title_required: "제목이 필요합니다"
     note_not_found: "노트를 찾을 수 없습니다"
     note_changed_since_loaded: "이 노트는 로드된 이후 변경되었습니다. 삭제하려면 다시 로드하세요."

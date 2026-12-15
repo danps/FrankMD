@@ -5,7 +5,7 @@
 class Config
   CONFIG_FILE = ".fed"
   LOCK_FILE = ".frankmd-config.lock"
-  CONFIG_VERSION = 7  # Increment when adding new settings
+  CONFIG_VERSION = 8  # Increment when adding new settings
 
   # All configurable options with their defaults and types
   SCHEMA = {
@@ -73,6 +73,15 @@ class Config
     "cheaperinference_api_key" => { default: nil, type: :string, env: "CHEAPERINFERENCE_API_KEY" },
     "cheaperinference_model" => { default: "gpt-5.4-mini", type: :string, env: "CHEAPERINFERENCE_MODEL" },
 
+    # PDF export through a Gotenberg-compatible render API (https://gotenberg.dev).
+    # pdf_render_url is the server's base URL (e.g. http://gotenberg:3000); a URL
+    # with a path is used as the full endpoint. Export is disabled when unset.
+    "pdf_render_url" => { default: nil, type: :string, env: "PDF_RENDER_URL" },
+    "pdf_render_username" => { default: nil, type: :string, env: "PDF_RENDER_USERNAME" },
+    "pdf_render_password" => { default: nil, type: :string, env: "PDF_RENDER_PASSWORD" },
+    "pdf_render_timeout" => { default: 60, type: :integer, env: "PDF_RENDER_TIMEOUT" },
+    "pdf_paper_size" => { default: "A4", type: :string, env: "PDF_PAPER_SIZE" },
+
     # Hugo blog post settings
     "hugo_path_style" => { default: "dated", type: :string, env: "HUGO_PATH_STYLE" },
 
@@ -96,6 +105,8 @@ class Config
     anthropic_api_key
     gemini_api_key
     cheaperinference_api_key
+    pdf_render_username
+    pdf_render_password
   ].freeze
 
   # Keys that are UI settings (saved from frontend)
@@ -241,6 +252,20 @@ class Config
         "# (leave unset for Google's own). It receives the Google API key,",
         "# search engine ID, and search terms; prefer HTTPS outside trusted networks.",
         "# google_cse_endpoint = https://www.googleapis.com/customsearch/v1"
+      ]
+    },
+    {
+      marker: "# PDF Export",
+      lines: [
+        "",
+        "# PDF Export (Gotenberg-compatible render API)",
+        "# Adds \"Export PDF\" to the document menu when pdf_render_url is set.",
+        "",
+        "# pdf_render_url = http://gotenberg:3000",
+        "# pdf_render_username = (only if the API uses basic auth)",
+        "# pdf_render_password = (only if the API uses basic auth)",
+        "# pdf_render_timeout = 60",
+        "# pdf_paper_size = A4 (A4, A5, A3, Letter or Legal)"
       ]
     },
     {
@@ -413,6 +438,8 @@ class Config
       get("images_path").present?
     when "ai"
       ai_providers_available.any?
+    when "pdf_export"
+      get("pdf_render_url").present?
     else
       false
     end

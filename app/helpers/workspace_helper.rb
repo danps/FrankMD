@@ -14,8 +14,9 @@ module WorkspaceHelper
       [ "format", "openTextFormatMenu", "editor.toolbar.format_title", "editing", false ],
       [ "undo", "undoEdit", "editor.toolbar.undo_title", "editing", false ],
       [ "copy", "copyCurrentContent", "header.copy_content", "document", false ],
+      ([ "pdf", "exportPdf", "header.export_pdf", "document", false ] if pdf_export_available?),
       [ "help", "openHelp", "editor.toolbar.help_title", "global", false ]
-    ]
+    ].compact
     # Long-press keeps the native selection menu on mobile, so Format stands in for it there.
     # Undo stands in for Ctrl+Z, which phones lack.
     mobile_only = %w[format undo]
@@ -29,6 +30,11 @@ module WorkspaceHelper
   end
 
   private
+
+  # Export PDF only appears when a render API is configured (PDF_RENDER_URL).
+  def pdf_export_available?
+    Config.new.feature_available?("pdf_export")
+  end
 
   def workspace_action(id, handler, label, scope, pinned:, pinnable:, mobile_only: false)
     tooltip = t(label)

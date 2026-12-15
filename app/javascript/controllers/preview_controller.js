@@ -265,6 +265,18 @@ export default class extends Controller {
     }, 100)
   }
 
+  // Render markdown into a detached element for export (PDF), without the
+  // preview's interactive extras (copy buttons, image viewer triggers).
+  // Works while the preview panel is hidden.
+  async renderForExport(markdownContent) {
+    const { content } = stripFrontmatter(markdownContent || "")
+    const container = document.createElement("div")
+    container.innerHTML = parseWithLineNumbers(content, 0)
+    await highlightCodeBlocksInElement(container).catch(() => {})
+    renderMathIn(container)
+    return container
+  }
+
   _addImageTriggers() {
     this._imageTriggers = new WeakMap()
     for (const image of this.contentTarget.querySelectorAll("img")) {
