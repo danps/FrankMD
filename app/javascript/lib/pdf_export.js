@@ -38,8 +38,11 @@ export function filenameFromDisposition(header, fallback = "document.pdf") {
   return plain ? plain[1].trim() : fallback
 }
 
+// Hugo page bundles are all named index.md; their folder is the real name.
 export function pdfFilenameForPath(path) {
-  const name = (path || "").split("/").pop().replace(/\.md$/i, "")
+  const parts = (path || "").split("/")
+  let name = parts.pop().replace(/\.md$/i, "")
+  if (name === "index" && parts.length) name = parts.pop()
   return `${name || "document"}.pdf`
 }
 

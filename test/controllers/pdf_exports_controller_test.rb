@@ -38,6 +38,15 @@ class PdfExportsControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.headers["Content-Disposition"], "Resolu%C3%A7%C3%A3o.pdf"
   end
 
+  test "names Hugo bundles after their folder" do
+    create_test_note("blog/2026/meu-post/index.md")
+    PdfExportService.any_instance.expects(:render).with(has_entry(:title, "meu-post")).returns("%PDF")
+
+    post "/pdf", params: { path: "blog/2026/meu-post/index.md", html: "<p>x</p>" }, as: :json
+
+    assert_includes response.headers["Content-Disposition"], 'filename="meu-post.pdf"'
+  end
+
   test "returns 404 for a missing note" do
     post "/pdf", params: { path: "missing.md", html: "<p>x</p>" }, as: :json
     assert_response :not_found

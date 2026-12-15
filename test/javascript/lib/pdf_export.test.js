@@ -58,6 +58,11 @@ describe("pdfFilenameForPath", () => {
     expect(pdfFilenameForPath("blog/2026/post.md")).toBe("post.pdf")
     expect(pdfFilenameForPath("")).toBe("document.pdf")
   })
+
+  it("names Hugo bundles after their folder", () => {
+    expect(pdfFilenameForPath("blog/2026/12/15/meu-post/index.md")).toBe("meu-post.pdf")
+    expect(pdfFilenameForPath("index.md")).toBe("index.pdf")
+  })
 })
 
 describe("requestPdf", () => {
