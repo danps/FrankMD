@@ -63,3 +63,13 @@ tr { break-inside: avoid; }
 .tok-propertyName { color: #0550ae; }
 .tok-variableName, .tok-punctuation { color: #1f2328; }
 .tok-invalid { color: #82071e; }
+
+/* Front matter header (title, description, date, tags) */
+.note-meta { margin: 0 0 1.6em; padding-bottom: 0.9em; border-bottom: 1px solid #d0d7de; }
+.note-meta .note-title { margin: 0 0 0.3em; padding: 0; border: 0; font-size: 2em; }
+.note-description { margin: 0 0 0.5em; font-size: 1.1em; color: #57606a; }
+.note-date { margin: 0 0 0.5em; font-size: 0.9em; color: #57606a; }
+.note-terms { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0; padding: 0; list-style: none; }
+.note-terms li { margin: 0; padding: 0.1em 0.6em; font-size: 0.8em; border-radius: 999px; }
+.note-tag { color: #0550ae; background: #ddf4ff; }
+.note-category { color: #6639ba; background: #fbefff; }

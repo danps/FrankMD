@@ -14,7 +14,8 @@ class PdfExportsController < ApplicationController
     raise NotesService::NotFoundError unless note.path.end_with?(".md")
 
     title = export_title(note.path)
-    pdf = PdfExportService.new.render(note_path: note.path, html: params[:html].to_s, title: title)
+    metadata = PdfExportService::FrontMatter.parse(note.content)
+    pdf = PdfExportService.new.render(note_path: note.path, html: params[:html].to_s, title: title, metadata: metadata)
 
     send_data pdf, type: "application/pdf", filename: "#{title}.pdf", disposition: "attachment"
   rescue NotesService::NotFoundError, NotesService::InvalidPathError

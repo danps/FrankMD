@@ -22,8 +22,8 @@ class PdfExportServiceTest < ActiveSupport::TestCase
     teardown_test_notes_dir
   end
 
-  def render(html, note_path: "note.md")
-    @service.render(note_path: note_path, html: html, title: "note")
+  def render(html, note_path: "note.md", metadata: {})
+    @service.render(note_path: note_path, html: html, title: "note", metadata: metadata)
   end
 
   # Stubs the render API and returns a lambda that yields the multipart body
@@ -173,5 +173,39 @@ class PdfExportServiceTest < ActiveSupport::TestCase
     body = capture_request
     render(%(<p>no math</p>))
     refute_includes body.call, ".woff2"
+  end
+
+  test "prints the front matter as a header" do
+    body = capture_request
+    I18n.with_locale(:"pt-BR") do
+      render("<p>Corpo</p>", metadata: {
+        "title" => "Resolução <de> problemas", "description" => "Resumo",
+        "date" => Date.new(2026, 12, 15), "tags" => %w[carreira gestao], "categories" => %w[artigos]
+      })
+    end
+
+    html = index_html(body.call)
+    assert_includes html, %(<h1 class="note-title">Resolução &lt;de&gt; problemas</h1>)
+    assert_includes html, %(<p class="note-description">Resumo</p>)
+    assert_includes html, ">15/12/2026</time>"
+    assert_includes html, %(<li class="note-tag">#carreira</li>)
+    assert_includes html, %(<li class="note-category">artigos</li>)
+    assert_includes html, "<title>Resolução &lt;de&gt; problemas</title>"
+  end
+
+  test "does not repeat the title when the body starts with a heading" do
+    body = capture_request
+    render("<h1>Título no corpo</h1><p>x</p>", metadata: { "title" => "Título", "tags" => %w[a] })
+
+    html = index_html(body.call)
+    refute_includes html, %(class="note-title")
+    assert_includes html, %(<li class="note-tag">#a</li>)
+  end
+
+  test "has no header without front matter" do
+    body = capture_request
+    render("<p>x</p>")
+
+    refute_includes index_html(body.call), %(<header class="note-meta")
   end
 end
