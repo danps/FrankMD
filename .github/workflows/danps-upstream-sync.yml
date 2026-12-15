@@ -1,0 +1,52 @@
+# Fork danps/FrankMD: once a week, merges akitaonrails/FrankMD master into a
+# sync/upstream branch and opens (or updates) a pull request into danps.
+# Merging that PR runs the tests and publishes a new image. See FORK.md.
+#
+# A merge conflict fails the job: resolve it locally with script/fork-sync.sh.
+name: Upstream sync
+
+on:
+  schedule:
+    - cron: "0 9 * * 1" # Mondays 09:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: danps
+          fetch-depth: 0
+
+      - name: Merge upstream master
+        id: merge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/akitaonrails/FrankMD.git
+          git fetch upstream master
+          if git merge-base --is-ancestor upstream/master HEAD; then
+            echo "Already up to date with upstream."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git switch -C sync/upstream
+          git merge --no-edit upstream/master
+          git push --force origin sync/upstream
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the pull request
+        if: steps.merge.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(gh pr list --head sync/upstream --base danps --state open --json number --jq '.[].number')" ]; then
+            gh pr create --head sync/upstream --base danps \
+              --title "Sync upstream (akitaonrails/FrankMD)" \
+              --body "Merge automático de \`akitaonrails/FrankMD@master\`. Revise o changelog do upstream e rode os testes antes de fazer o merge (ver FORK.md)."
+          fi
