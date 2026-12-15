@@ -1,13 +1,12 @@
-# Fork danps/FrankMD: once a week, merges akitaonrails/FrankMD master into a
-# sync/upstream branch and opens (or updates) a pull request into danps.
+# Fork danps/FrankMD: merges akitaonrails/FrankMD master into a sync/upstream
+# branch and opens (or updates) a pull request into danps. Manual only (Actions
+# tab → Upstream sync → Run workflow); there is no schedule on purpose.
 # Merging that PR runs the tests and publishes a new image. See FORK.md.
 #
 # A merge conflict fails the job: resolve it locally with script/fork-sync.sh.
 name: Upstream sync
 
 on:
-  schedule:
-    - cron: "0 9 * * 1" # Mondays 09:00 UTC
   workflow_dispatch:
 
 permissions:

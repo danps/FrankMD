@@ -47,15 +47,17 @@ o fork não publica, então fica inativo.
 
 ## Rotina de atualização
 
-**Automática:** toda segunda-feira, `danps-upstream-sync.yml` faz o merge do
-`upstream/master` num branch `sync/upstream` e abre um PR para o `danps`.
+**Pelo GitHub (manual):** em Actions → *Upstream sync* → *Run workflow*,
+`danps-upstream-sync.yml` faz o merge do `upstream/master` num branch
+`sync/upstream` e abre um PR para o `danps`. Não há agendamento: o PR só é
+criado quando você roda o workflow.
 
 1. Ler o changelog/commits do upstream no PR.
-2. Se o PR tiver conflito (o job falha), usar o caminho manual abaixo.
+2. Se o PR tiver conflito (o job falha), usar o caminho local abaixo.
 3. Fazer o merge do PR. O push no `danps` roda os testes e publica a imagem.
 4. Atualizar o servidor (abaixo).
 
-**Manual:**
+**Local:**
 
 ```bash
 cd ~/projects/FrankMD
