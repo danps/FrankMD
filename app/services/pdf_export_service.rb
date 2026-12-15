@@ -54,8 +54,13 @@ class PdfExportService
     @config.get("pdf_render_url").present?
   end
 
-  # Returns the PDF as a binary String.
-  def render(note_path:, html:, title:)
+  # Numeric date formats per locale (the app ships no Rails date formats).
+  DATE_FORMATS = { "pt-BR" => "%d/%m/%Y", "pt-PT" => "%d/%m/%Y", "es" => "%d/%m/%Y" }.freeze
+  DEFAULT_DATE_FORMAT = "%Y-%m-%d"
+
+  # Returns the PDF as a binary String. `metadata` is the note's parsed front
+  # matter (FrontMatter.parse); it becomes a header above the content.
+  def render(note_path:, html:, title:, metadata: {})
     raise NotConfiguredError, "PDF export is not configured" unless configured?
     raise InvalidInputError, "Nothing to export" if html.blank?
     raise InvalidInputError, "Document too large" if html.bytesize > MAX_HTML_BYTES
@@ -65,7 +70,9 @@ class PdfExportService
     assets = embed_local_images!(fragment, note_path)
     assets.concat(katex_fonts) if fragment.at_css(".katex")
 
-    files = [ [ "index.html", document_html(fragment, title, math: assets.any? { |a| a[:font] }), "text/html" ] ]
+    header = metadata_header(metadata, skip_title: starts_with_heading?(fragment))
+    document_title = metadata["title"].presence || title
+    files = [ [ "index.html", document_html(fragment, document_title, header: header, math: assets.any? { |a| a[:font] }), "text/html" ] ]
     files.concat(assets.map { |asset| [ asset[:name], asset[:data], asset[:type] ] })
 
     post_to_render_api(files)
@@ -189,7 +196,34 @@ class PdfExportService
 
   # --- Document -------------------------------------------------------------
 
-  def document_html(fragment, title, math:)
+  def starts_with_heading?(fragment)
+    first = fragment.children.find { |node| node.element? || (node.text? && node.text.strip.present?) }
+    first&.element? && first.name == "h1"
+  end
+
+  # Title, description, date and tags from the front matter, since Hugo
+  # notes usually keep the title out of the body.
+  def metadata_header(metadata, skip_title:)
+    return "" if metadata.blank?
+
+    esc = ->(value) { ERB::Util.html_escape(value) }
+    parts = []
+    parts << %(<h1 class="note-title">#{esc.call(metadata["title"])}</h1>) if metadata["title"] && !skip_title
+    description = metadata["description"] || metadata["summary"]
+    parts << %(<p class="note-description">#{esc.call(description)}</p>) if description
+    if metadata["date"]
+      format = DATE_FORMATS.fetch(I18n.locale.to_s, DEFAULT_DATE_FORMAT)
+      parts << %(<p class="note-date"><time datetime="#{metadata["date"].iso8601}">#{metadata["date"].strftime(format)}</time></p>)
+    end
+    terms = Array(metadata["categories"]).map { |c| %(<li class="note-category">#{esc.call(c)}</li>) } +
+      Array(metadata["tags"]).map { |t| %(<li class="note-tag">##{esc.call(t)}</li>) }
+    parts << %(<ul class="note-terms">#{terms.join}</ul>) if terms.any?
+    return "" if parts.empty?
+
+    %(<header class="note-meta">#{parts.join}</header>)
+  end
+
+  def document_html(fragment, title, header:, math:)
     css = File.read(STYLESHEET)
     if math && KATEX_STYLESHEET.exist?
       # The fonts travel with the request, next to index.html.
@@ -206,6 +240,7 @@ class PdfExportService
       </head>
       <body>
       <article class="markdown-body">
+      #{header}
       #{fragment.to_html}
       </article>
       </body>

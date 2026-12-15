@@ -24,9 +24,10 @@ class PdfExportsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "returns the PDF as an attachment named after the note" do
-    create_test_note("blog/Resolução.md")
+    create_test_note("blog/Resolução.md", "---\ntitle: Título\ntags: [a]\n---\nCorpo")
     PdfExportService.any_instance.expects(:render)
-      .with(note_path: "blog/Resolução.md", html: "<p>x</p>", title: "Resolução")
+      .with(note_path: "blog/Resolução.md", html: "<p>x</p>", title: "Resolução",
+            metadata: { "title" => "Título", "tags" => [ "a" ] })
       .returns("%PDF-1.4")
 
     post "/pdf", params: { path: "blog/Resolução.md", html: "<p>x</p>" }, as: :json
